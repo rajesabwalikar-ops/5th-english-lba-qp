@@ -1,0 +1,3868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 5 English (Santoor) – LBA Question Paper Generator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: #eef3f9;
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .page-header h1 {
+      margin: 0 0 6px;
+      color: #163a70;
+      font-size: 28px;
+    }
+
+    .page-header p {
+      margin: 0;
+      color: #475569;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .page-header .sub-note {
+      color: #0d9488;
+      font-weight: 600;
+      margin-top: 5px;
+      font-size: 13px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+      border-left: 6px solid #163a70;
+    }
+
+    .card.green-border {
+      border-left-color: #15803d;
+    }
+
+    .card.orange-border {
+      border-left-color: #ea580c;
+    }
+
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 19px;
+      color: #0f172a;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 20px;
+    }
+
+    @media (max-width: 650px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: #163a70;
+      box-shadow: 0 0 0 3px rgba(22, 58, 112, 0.12);
+    }
+
+    .checkbox-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .checkbox-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #163a70;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .radio-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .radio-pill.selected {
+      border-color: #ea580c;
+      background: #fff7ed;
+      color: #9a3412;
+    }
+
+    .radio-pill input[type="radio"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #ea580c;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #163a70;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #64748b;
+      color: #ffffff;
+    }
+
+    .btn-print {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-reset {
+      background: #b91c1c;
+      color: #ffffff;
+    }
+
+    /* ================= A4 PAPER PREVIEW ================= */
+    #paperOutput {
+      display: none;
+      background: #ffffff;
+      padding: 28px 34px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      margin-top: 24px;
+      color: #000000;
+    }
+
+    .paper-top {
+      text-align: center;
+      border-bottom: 2px solid #000;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .paper-top h2 {
+      margin: 0;
+      font-size: 19px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .paper-top p {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .meta-table td {
+      border: 1px solid #000;
+      padding: 5px 8px;
+    }
+
+    .part-banner {
+      background: #f1f5f9;
+      border: 1.5px solid #000;
+      padding: 6px 10px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      margin: 14px 0 10px;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      margin: 11px 0 6px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+    }
+
+    .q-item {
+      margin-bottom: 9px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .q-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .q-marks {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .lo-tag {
+      font-size: 11px;
+      color: #475569;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    .answer-lines {
+      margin-top: 5px;
+      margin-left: 18px;
+    }
+
+    .answer-line {
+      border-bottom: 1px dotted #555;
+      height: 20px;
+      margin-bottom: 3px;
+    }
+
+    .answer-key-box {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 2px dashed #000;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .answer-key-box h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      text-transform: uppercase;
+    }
+
+    /* ================= PRINT SETTINGS ================= */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        margin: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        margin: 0;
+      }
+
+      #paperOutput {
+        display: block !important;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="page-header no-print">
+      <h1>5th Standard English Question Paper Generator</h1>
+      <p>5th Standard English &ndash; Santoor (DSERT LBA Question Bank 2026&ndash;27)</p>
+      <div class="sub-note">Automatically generates 10 Written + 5 Oral LBA questions per lesson with printable A4 layout &amp; Answer Key.</div>
+    </div>
+
+    <!-- CARD 1: SCHOOL & EXAM DETAILS -->
+    <div class="card no-print">
+      <h2>1. School and Examination Details</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="schoolName">School Name</label>
+          <input type="text" id="schoolName" value="Government Urdu Girls Higher Primary School, Kaladgi" />
+        </div>
+        <div class="field">
+          <label for="subjectName">Subject</label>
+          <input type="text" id="subjectName" value="English (Santoor)" />
+        </div>
+        <div class="field">
+          <label for="className">Class</label>
+          <input type="text" id="className" value="5th Standard" />
+        </div>
+        <div class="field">
+          <label for="academicYear">Academic Year</label>
+          <input type="text" id="academicYear" value="2026-27" />
+        </div>
+        <div class="field">
+          <label for="teacherName">Teacher Name</label>
+          <input type="text" id="teacherName" value="R. K. Walikar" />
+        </div>
+        <div class="field">
+          <label for="examDate">Date</label>
+          <input type="date" id="examDate" />
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: SELECT LESSON & OPTIONS -->
+    <div class="card green-border no-print">
+      <h2>2. Select Lesson / Chapter &amp; Answer Space</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="lessonSelect">Lesson / Chapter (Santoor Class 5)</label>
+          <select id="lessonSelect"></select>
+        </div>
+        <div class="field">
+          <label>Question Bank Pool</label>
+          <input type="text" id="poolStatus" readonly style="background:#f8fafc; color:#334155; font-weight:600;" />
+        </div>
+      </div>
+      <div class="checkbox-row">
+        <label>
+          <input type="checkbox" id="includeLines" checked />
+          Provide space/lines for students to write answers
+        </label>
+        <label>
+          <input type="checkbox" id="includeKey" checked />
+          Include Teacher's Answer Key below paper
+        </label>
+        <label>
+          <input type="checkbox" id="showLO" />
+          Show Learning Outcome (LO) codes
+        </label>
+      </div>
+    </div>
+
+    <!-- CARD 3: LBA PATTERN & ACTION BUTTONS -->
+    <div class="card orange-border no-print">
+      <h2>3. LBA Question Pattern (10 Written + 5 Oral = 15 Marks)</h2>
+      <div class="radio-group" id="patternGroup">
+        <label class="radio-pill selected">
+          <input type="radio" name="lbaPattern" value="10q_5q" checked onchange="highlightRadio()" />
+          <span>10 Written Questions (10 Marks) + 5 Oral Questions (5 Marks) = 15 Marks</span>
+        </label>
+        <label class="radio-pill">
+          <input type="radio" name="lbaPattern" value="mixed_10m_5m" onchange="highlightRadio()" />
+          <span>10 Marks Written (6 &times; 1M + 2 &times; 2M) + 5 Oral Questions (5 &times; 1M) = 15 Marks</span>
+        </label>
+      </div>
+      <div class="button-row">
+        <button class="btn-primary" onclick="generatePaper()">Generate Question Paper</button>
+        <button class="btn-secondary" onclick="generatePaper()">Change Questions</button>
+        <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn-reset" onclick="resetForm()">Reset</button>
+      </div>
+    </div>
+
+    <!-- PRINTABLE QUESTION PAPER PREVIEW -->
+    <div id="paperOutput"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DSERT CLASS 5 ENGLISH (SANTOOR) LBA QUESTION BANK 2026-27 (ALL 10 LESSONS)
+    // =========================================================================
+    const lbaQuestionBank = [
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Who wears spectacles in the lesson?<br>a) Mother &nbsp;&nbsp; b) Papa &nbsp;&nbsp; c) Teacher &nbsp;&nbsp; d) Grandson",
+    "answer": "b) Papa"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "Papa uses spectacles mainly for:<br>a) Reading &nbsp;&nbsp; b) Playing &nbsp;&nbsp; c) Sleeping &nbsp;&nbsp; d) Running",
+    "answer": "a) Reading"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Where does Papa finally find his spectacles in the poem?<br>a) Under his chair &nbsp;&nbsp; b) Near the window &nbsp;&nbsp; c) Inside his pocket &nbsp;&nbsp; d) On his head",
+    "answer": "d) On his head"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Which word means 'looked quickly'?<br>a) searched &nbsp;&nbsp; b) glanced &nbsp;&nbsp; c) stopped &nbsp;&nbsp; d) checked",
+    "answer": "b) glanced"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 55",
+    "marks": 1,
+    "question": "The lesson 'Papa's Spectacles' shows:<br>a) Family affection &nbsp;&nbsp; b) Anger &nbsp;&nbsp; c) Competition &nbsp;&nbsp; d) Laziness",
+    "answer": "a) Family affection"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "We use our ____________ to see clearly.",
+    "answer": "eyes"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "My ____________ reads the newspaper every morning.",
+    "answer": "father / Papa"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Good children show ____________ and respect to elders.",
+    "answer": "care"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Reading gives us knowledge and a ____________.",
+    "answer": "smile"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Fill in the missing letters: &nbsp; S P E C T A _ L E S &nbsp;&nbsp;/&nbsp;&nbsp; N E W S P A P _ R",
+    "answer": "SPECTACLES / NEWSPAPER"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Unscramble the jumbled words: &nbsp; TERFAH = ________ &nbsp;&nbsp;|&nbsp;&nbsp; LYMFAI = ________",
+    "answer": "FATHER | FAMILY"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Complete the phrase with a suitable word: &nbsp; a pair of ____________",
+    "answer": "spectacles / shoes / socks"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Spectacles help Papa see clearly. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Papa never reads books or newspapers. (True / False)",
+    "answer": "False"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 49",
+    "marks": 1,
+    "question": "Reading is a good habit that increases knowledge. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What does Papa wear to read clearly?",
+    "answer": "Spectacles"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What does Papa read daily?",
+    "answer": "Newspaper"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "What do we call Papa's father?",
+    "answer": "Grandfather"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Underline the nouns in the sentence: &nbsp; <em>Papa wears spectacles.</em>",
+    "answer": "Papa, spectacles"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Fill in the blank with the correct pronoun: &nbsp; Mother is smiling. ________ is kind. (He / She)",
+    "answer": "She"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "Identify the action word (verb): &nbsp; <em>Papa reads the newspaper.</em>",
+    "answer": "reads"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "Identify the adjective (describing word): &nbsp; <em>It is an interesting story.</em>",
+    "answer": "interesting"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Punctuate the sentence correctly: &nbsp; <em>where are my spectacles</em>",
+    "answer": "Where are my spectacles?"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "What are the possible places where Papa searches for his spectacles?",
+    "answer": "Papa searches inside his pockets, under his chair, and near the window."
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "Name any two things Papa cannot do without his spectacles.",
+    "answer": "Papa cannot read the newspaper, watch TV, or cut vegetables without his spectacles."
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "How does the child help Papa find his spectacles?",
+    "answer": "The child goes close to Papa and tells him that his spectacles are right there on his head."
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "Why is the ending of the poem 'Papa's Spectacles' funny?",
+    "answer": "The ending is funny because Papa searches everywhere for his spectacles while they are actually resting on his own head."
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 55",
+    "marks": 2,
+    "question": "Arrange the following from the smallest/lightest to the biggest/heaviest: Handkerchief, Bedsheet, Towel, Sari",
+    "answer": "Handkerchief → Towel → Sari → Bedsheet"
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 18",
+    "marks": 1,
+    "question": "Do you wear spectacles? Who wears spectacles in your family?",
+    "answer": "Student responds clearly in complete sentences (e.g., No, I do not wear spectacles. My grandfather wears spectacles)."
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 18",
+    "marks": 1,
+    "question": "What do you like reading at home or in the school library?",
+    "answer": "Student names storybooks, newspapers, or textbooks they enjoy reading."
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 19",
+    "marks": 1,
+    "question": "Why is reading important for students?",
+    "answer": "Reading increases our knowledge, improves vocabulary, and helps us learn new things."
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 19",
+    "marks": 1,
+    "question": "How do you help your parents and elders at home?",
+    "answer": "I help my parents by keeping things neatly, finding lost items, and obeying them."
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 20",
+    "marks": 1,
+    "question": "What good habit did you learn from the lesson 'Papa's Spectacles'?",
+    "answer": "I learned the good habit of reading daily and helping family members."
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 19",
+    "marks": 1,
+    "question": "Where were Papa's spectacles hiding all along?",
+    "answer": "Papa's spectacles were right on his own head."
+  },
+  {
+    "lesson": "Chapter 1: Papa's Spectacles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 20",
+    "marks": 1,
+    "question": "If your grandfather cannot find his spectacles, how will you help him?",
+    "answer": "I will politely search around the house and help him find his spectacles."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Where was Gopi sitting at the beginning of the lesson?<br>a) In the playground &nbsp;&nbsp; b) In the veranda &nbsp;&nbsp; c) Near the gate &nbsp;&nbsp; d) In the classroom",
+    "answer": "b) In the veranda"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What did Gopi first think had fallen from the tree?<br>a) A ball &nbsp;&nbsp; b) A book &nbsp;&nbsp; c) A mango &nbsp;&nbsp; d) A stick",
+    "answer": "c) A mango"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Where was the ball lying?<br>a) Under the mat &nbsp;&nbsp; b) On a heap of dry leaves &nbsp;&nbsp; c) In a tree &nbsp;&nbsp; d) Near the gate",
+    "answer": "b) On a heap of dry leaves"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What kind of ball did Gopi find?<br>a) Football &nbsp;&nbsp; b) Cricket ball &nbsp;&nbsp; c) Hockey ball &nbsp;&nbsp; d) Tennis ball",
+    "answer": "c) Hockey ball"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What happened to the ball at the end of the story?<br>a) Gopi took it home &nbsp;&nbsp; b) Manoj kept it &nbsp;&nbsp; c) It fell into a scooter's basket and went away &nbsp;&nbsp; d) It burst",
+    "answer": "c) It fell into a scooter's basket and went away"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "It was a ____________ afternoon when Gopi was sitting in the veranda.",
+    "answer": "summer"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "Gopi heard something rustling past and falling with a ____________.",
+    "answer": "thud"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "Gopi drank a glass of ____________ after coming inside.",
+    "answer": "water"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "Manoj went to the ____________ as he liked to be a goalkeeper.",
+    "answer": "goalpost"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Fill in the missing letters: &nbsp; V E R _ N D A &nbsp;&nbsp;/&nbsp;&nbsp; H O _ K E Y",
+    "answer": "VERANDA / HOCKEY"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Unscramble the jumbled words: &nbsp; RAGDEN = ________ &nbsp;&nbsp;|&nbsp;&nbsp; SEVEAL = ________",
+    "answer": "GARDEN | LEAVES"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Circle the word having the long 'oo' sound: &nbsp; ( book / food ) &nbsp;&nbsp; and &nbsp;&nbsp; ( foot / moon )",
+    "answer": "food, moon"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Gopi was sitting in the veranda reading a book. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Gopi decided to keep the hockey ball for himself. (True / False)",
+    "answer": "False"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Deepak boasted that his father had bought him a brand-new football. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "Who said he had lost a ball four months ago?",
+    "answer": "Manoj"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "Where did Gopi go in the evening to find the ball's owner?",
+    "answer": "Playground"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "Who claimed the white hockey ball belonged to him?",
+    "answer": "Ramani"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Identify the proper noun in the sentence: &nbsp; <em>Manoj went to the playground.</em>",
+    "answer": "Manoj"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Replace the underlined words with a pronoun: &nbsp; <em>The children</em> played hockey. → ________ played hockey.",
+    "answer": "They"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Underline the verb in the sentence: &nbsp; <em>Gopi passed the ball to Deepak.</em>",
+    "answer": "passed"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Identify the adjective in the phrase: &nbsp; <em>thick grass</em>",
+    "answer": "thick"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Rewrite with correct punctuation: &nbsp; <em>whose ball could this be</em>",
+    "answer": "Whose ball could this be?"
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "What sound did Gopi hear before going to the garden?",
+    "answer": "Gopi heard something rustling past, followed by a thud in the garden."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "Describe Gopi's search for the ball in the garden.",
+    "answer": "Gopi searched in the thick grass near the garden fence, among the bushes, and finally found the ball on a heap of dry leaves."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "Why did Gopi decide not to keep the ball for himself?",
+    "answer": "Gopi decided not to keep the ball because he knew it belonged to someone else and wanted to find its rightful owner."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "How did Gopi show honesty and responsibility after finding the ball?",
+    "answer": "Gopi did not keep the ball; instead, he went to the playground and asked his friends to find its true owner."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "What makes the ending of the story 'Gone with the Scooter' funny?",
+    "answer": "Jay hit the ball so hard that it flew straight into the basket of a passing scooter and rode away, leaving all the children laughing."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 6",
+    "marks": 1,
+    "question": "Who is your favourite character in 'Gone with the Scooter'? Why?",
+    "answer": "Gopi, because he is honest, responsible, and fair to his friends."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 6",
+    "marks": 1,
+    "question": "What would you do if you found someone else's ball or pencil in school?",
+    "answer": "I would ask around or give it to the teacher so it reaches its rightful owner."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 6",
+    "marks": 1,
+    "question": "Do you think Gopi did the right thing by asking his friends about the ball? Why?",
+    "answer": "Yes, because returning lost things shows honesty and builds trust."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 6",
+    "marks": 1,
+    "question": "Which outdoor game do you like to play with your friends in the evening?",
+    "answer": "Student names a game (e.g., hockey, cricket, football, kho-kho) and explains briefly."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 6",
+    "marks": 1,
+    "question": "What moral lesson do you learn from Gopi's actions?",
+    "answer": "We should always be honest and return things that do not belong to us."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "Is it right to keep something you find on the playground? Give one reason.",
+    "answer": "No, it is not right because the real owner may be searching for it."
+  },
+  {
+    "lesson": "Chapter 2: Gone with the Scooter",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 6",
+    "marks": 1,
+    "question": "How did the hockey ball disappear at the end of the story?",
+    "answer": "Jay hit the ball hard and it landed inside a passing scooter's basket."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 29",
+    "marks": 1,
+    "question": "Who wrote the poem 'The Rainbow'?<br>a) Christina Rossetti &nbsp;&nbsp; b) Rabindranath Tagore &nbsp;&nbsp; c) Ruskin Bond &nbsp;&nbsp; d) Robert Frost",
+    "answer": "a) Christina Rossetti"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 29",
+    "marks": 1,
+    "question": "Boats sail on the:<br>a) Rivers &nbsp;&nbsp; b) Sky &nbsp;&nbsp; c) Road &nbsp;&nbsp; d) Clouds",
+    "answer": "a) Rivers"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 29",
+    "marks": 1,
+    "question": "What sails across the sky according to the poet?<br>a) Clouds &nbsp;&nbsp; b) Boats &nbsp;&nbsp; c) Ships &nbsp;&nbsp; d) Trees",
+    "answer": "a) Clouds"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 29",
+    "marks": 1,
+    "question": "What bridges heaven and overtops the trees?<br>a) Rainbow &nbsp;&nbsp; b) Ship &nbsp;&nbsp; c) Boat &nbsp;&nbsp; d) Road",
+    "answer": "a) Rainbow"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 30",
+    "marks": 1,
+    "question": "The rainbow builds a road from:<br>a) Earth to sky &nbsp;&nbsp; b) Sea to river &nbsp;&nbsp; c) Tree to bridge &nbsp;&nbsp; d) Cloud to boat",
+    "answer": "a) Earth to sky"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Ships sail on the ____________.",
+    "answer": "seas"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "There are bridges on the ____________ as pretty as you please.",
+    "answer": "rivers"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "The poet thinks the rainbow is prettier than boats and ____________.",
+    "answer": "ships"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 51",
+    "marks": 1,
+    "question": "A rainbow appears in the sky after ____________ when sunlight shines.",
+    "answer": "rain"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "Fill in the missing letters: &nbsp; R A I N B O _ &nbsp;&nbsp;/&nbsp;&nbsp; H E A V E _",
+    "answer": "RAINBOW / HEAVEN"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "Unscramble the jumbled words: &nbsp; ODUCL = ________ &nbsp;&nbsp;|&nbsp;&nbsp; ESGIDBR = ________",
+    "answer": "CLOUD | BRIDGES"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Write a rhyming word from the poem for: &nbsp; seas – ________ &nbsp;&nbsp;|&nbsp;&nbsp; trees – ________",
+    "answer": "these / please"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 29",
+    "marks": 1,
+    "question": "Clouds sail across the sky. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 30",
+    "marks": 1,
+    "question": "The poet likes ships more than rainbows. (True / False)",
+    "answer": "False"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 29",
+    "marks": 1,
+    "question": "The rainbow overtops the trees. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 29",
+    "marks": 1,
+    "question": "What sails on rivers?",
+    "answer": "Boats"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 29",
+    "marks": 1,
+    "question": "What builds a road from earth to sky?",
+    "answer": "Rainbow"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 29",
+    "marks": 1,
+    "question": "Who is the poet of 'The Rainbow'?",
+    "answer": "Christina Rossetti"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 46",
+    "marks": 1,
+    "question": "Identify the nouns in the sentence: &nbsp; <em>The rainbow appeared in the sky.</em>",
+    "answer": "rainbow, sky"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 47",
+    "marks": 1,
+    "question": "Fill in the blank with a suitable pronoun: &nbsp; The clouds are white. ________ float in the sky.",
+    "answer": "They"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 48",
+    "marks": 1,
+    "question": "Identify the verb in the sentence: &nbsp; <em>Birds flew across the clouds.</em>",
+    "answer": "flew"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 49",
+    "marks": 1,
+    "question": "Underline the adjectives: &nbsp; <em>The colourful rainbow looked beautiful.</em>",
+    "answer": "colourful, beautiful"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 50",
+    "marks": 1,
+    "question": "Punctuate correctly: &nbsp; <em>what a colourful rainbow</em>",
+    "answer": "What a colourful rainbow!"
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 29",
+    "marks": 2,
+    "question": "Where do ships sail and where do boats sail according to the poem?",
+    "answer": "Boats sail on the rivers, while ships sail on the seas."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 30",
+    "marks": 2,
+    "question": "Why does the poet think the clouds are prettier than boats and ships?",
+    "answer": "The poet thinks the clouds are prettier because they sail gracefully across the wide sky."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 30",
+    "marks": 2,
+    "question": "Why does the poet compare the rainbow to a bridge?",
+    "answer": "The poet compares the rainbow to a bridge because it forms a curved arch across the sky connecting earth and heaven."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 45",
+    "marks": 2,
+    "question": "Name any two ways in which people can cross a river.",
+    "answer": "People can cross a river using a bridge, a boat, or a ferry."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 45",
+    "marks": 2,
+    "question": "How is a rainbow formed in the sky?",
+    "answer": "A rainbow appears when sunlight shines through raindrops in the sky after a shower."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 39",
+    "marks": 1,
+    "question": "Have you ever seen a rainbow? Where did you see it?",
+    "answer": "Yes, I saw a colourful rainbow in the sky after rain."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 39",
+    "marks": 1,
+    "question": "Which colour of the rainbow do you like the most? Why?",
+    "answer": "Student names a favourite colour (e.g., blue, green, red) and gives a simple reason."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 39",
+    "marks": 1,
+    "question": "When do rainbows usually appear in the sky?",
+    "answer": "Rainbows usually appear after rain when the sun comes out."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 39",
+    "marks": 1,
+    "question": "Why do people enjoy looking at rainbows?",
+    "answer": "People enjoy looking at rainbows because their seven bright colours look very beautiful."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 40",
+    "marks": 1,
+    "question": "What did you learn from the poem 'The Rainbow'?",
+    "answer": "We learned to appreciate the beauty of nature, which is even prettier than man-made things."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 11",
+    "marks": 1,
+    "question": "Recite the first four lines of the poem 'The Rainbow' with rhythm.",
+    "answer": "Boats sail on the rivers, / And ships sail on the seas; / But clouds that sail across the sky / Are prettier far than these."
+  },
+  {
+    "lesson": "Chapter 3: The Rainbow",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 39",
+    "marks": 1,
+    "question": "Name any three beautiful things you see in nature.",
+    "answer": "Rainbow, clouds, trees, rivers, and flowers."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "Who kept the parrot in a golden cage?<br>a) A farmer &nbsp;&nbsp; b) A rich merchant &nbsp;&nbsp; c) A king &nbsp;&nbsp; d) A shopkeeper",
+    "answer": "b) A rich merchant"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What was the parrot's cage made of?<br>a) Silver &nbsp;&nbsp; b) Gold &nbsp;&nbsp; c) Wood &nbsp;&nbsp; d) Iron",
+    "answer": "b) Gold"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "What did the parrot long for most?<br>a) More fruits &nbsp;&nbsp; b) Freedom to fly in the sky &nbsp;&nbsp; c) New toys &nbsp;&nbsp; d) A bigger cage",
+    "answer": "b) Freedom to fly in the sky"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Where did the merchant meet other parrots?<br>a) Village &nbsp;&nbsp; b) Forest &nbsp;&nbsp; c) Market &nbsp;&nbsp; d) Palace",
+    "answer": "b) Forest"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "How did the merchant's parrot finally escape?<br>a) It broke the cage &nbsp;&nbsp; b) It pretended to be dead and then flew away &nbsp;&nbsp; c) A friend opened the door &nbsp;&nbsp; d) It dug a hole",
+    "answer": "b) It pretended to be dead and then flew away"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "The merchant kept a bright and talkative ____________.",
+    "answer": "parrot"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "The merchant went on a long ____________ for business.",
+    "answer": "journey"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "The parrot sent warm ____________ to its friends in the forest.",
+    "answer": "greetings"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 55",
+    "marks": 1,
+    "question": "The story 'The Wise Parrot' teaches us the value of ____________.",
+    "answer": "freedom / wisdom"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Fill in the missing letters: &nbsp; W I S D O _ &nbsp;&nbsp;/&nbsp;&nbsp; F R E E D O _",
+    "answer": "WISDOM / FREEDOM"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Unscramble the jumbled words: &nbsp; RROTPA = ________ &nbsp;&nbsp;|&nbsp;&nbsp; ETRFOS = ________",
+    "answer": "PARROT | FOREST"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Write the opposites of: &nbsp; rich × ________ &nbsp;&nbsp;|&nbsp;&nbsp; open × ________",
+    "answer": "poor | closed"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "The parrot lived in a golden cage. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "The parrot was dull and never spoke. (True / False)",
+    "answer": "False"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "One forest parrot fell from the tree after hearing the message. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Who owned the bright parrot?",
+    "answer": "Merchant"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What was the cage made of?",
+    "answer": "Gold"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 55",
+    "marks": 1,
+    "question": "What value does the parrot value more than a golden cage?",
+    "answer": "Freedom"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "Underline the nouns: &nbsp; <em>The parrot sat on a tree.</em>",
+    "answer": "parrot, tree"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "Fill in the blank with a pronoun: &nbsp; The birds flew away. ________ were happy.",
+    "answer": "They"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "Circle the action word (verb): &nbsp; <em>The parrot spoke wisely.</em>",
+    "answer": "spoke"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "Identify the adjective: &nbsp; <em>The clever parrot solved the problem.</em>",
+    "answer": "clever"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Punctuate correctly: &nbsp; <em>where did the parrot live</em>",
+    "answer": "Where did the parrot live?"
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "Why did the merchant keep the parrot in a cage of gold?",
+    "answer": "The merchant loved and cared for the parrot and wanted to give it a comfortable and beautiful home."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "What made the parrot a favourite pet of the merchant?",
+    "answer": "The parrot was bright, talkative, and sharp-minded, and it entertained the merchant with stories and songs."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "What happened after the merchant gave the parrot's message to its friends in the forest?",
+    "answer": "One of the forest parrots became still and fell to the ground, giving the merchant's parrot the clever idea of how to escape."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "Why was the parrot's intelligence more useful than physical strength?",
+    "answer": "The parrot could not break the strong golden cage with strength, so it used intelligence to pretend to be dead and fly free."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 55",
+    "marks": 2,
+    "question": "If you were the merchant, would you keep the parrot in a cage or set it free? Why?",
+    "answer": "I would set the parrot free because birds belong in the open sky and love freedom."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 6",
+    "marks": 1,
+    "question": "What does it mean to be wise?",
+    "answer": "Being wise means having good judgment, thinking carefully, and making sensible decisions."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 6",
+    "marks": 1,
+    "question": "Who gives you wise advice at home or school?",
+    "answer": "My parents, grandparents, and teachers give me wise advice."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "Why should we think carefully before making decisions?",
+    "answer": "Thinking carefully prevents mistakes and helps us solve problems safely."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 13",
+    "marks": 1,
+    "question": "What did you learn from the story 'The Wise Parrot'?",
+    "answer": "I learned that wisdom and intelligence can solve difficult problems and that freedom is precious."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 19",
+    "marks": 1,
+    "question": "How can good advice help children in their studies?",
+    "answer": "Good advice guides children to study regularly, stay focused, and avoid bad habits."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 16",
+    "marks": 1,
+    "question": "Why was the parrot unhappy even inside a golden cage?",
+    "answer": "Because it missed its friends and wanted to fly freely in the open sky."
+  },
+  {
+    "lesson": "Chapter 4: The Wise Parrot",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 17",
+    "marks": 1,
+    "question": "Say two sentences as the Wise Parrot asking for freedom.",
+    "answer": "I love flying in the open sky. Please open the cage and let me be free."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Where does the frog hop about?<br>a) In a muddy drain &nbsp;&nbsp; b) In a desert &nbsp;&nbsp; c) On a roof &nbsp;&nbsp; d) In a classroom",
+    "answer": "a) In a muddy drain"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What is the frog like when it is a tadpole?<br>a) A tiny bird &nbsp;&nbsp; b) A tiny fish-like thing &nbsp;&nbsp; c) A small snake &nbsp;&nbsp; d) A little insect",
+    "answer": "b) A tiny fish-like thing"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What does the frog flick to catch its food?<br>a) Its feet &nbsp;&nbsp; b) Its tongue &nbsp;&nbsp; c) Its tail &nbsp;&nbsp; d) Its head",
+    "answer": "b) Its tongue"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "Where does the frog live?<br>a) Only on land &nbsp;&nbsp; b) Only in water &nbsp;&nbsp; c) Both on land and in water &nbsp;&nbsp; d) Only in trees",
+    "answer": "c) Both on land and in water"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Which animal is a danger to the frog?<br>a) Cow &nbsp;&nbsp; b) Snake &nbsp;&nbsp; c) Elephant &nbsp;&nbsp; d) Deer",
+    "answer": "b) Snake"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "A frog sits on a ____________ pad in the pond.",
+    "answer": "lily"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "The loud sound made by a frog is called a ____________.",
+    "answer": "croak"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "With ____________ feet, the frog swims with ease.",
+    "answer": "webbed"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "The frog's colours match the plants and ____________ so it can hide.",
+    "answer": "trees"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Fill in the missing letters: &nbsp; C R O A _ &nbsp;&nbsp;/&nbsp;&nbsp; I N S E C _",
+    "answer": "CROAK / INSECT"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Unscramble the jumbled words: &nbsp; DNOP = ________ &nbsp;&nbsp;|&nbsp;&nbsp; EREGN = ________",
+    "answer": "POND | GREEN"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Write the meaning of 'croaked' and the opposite of 'little'.",
+    "answer": "croaked: sound made by a frog | opposite of little: big / large"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "A tadpole is a tiny fish-like thing. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "The frog lives only on land. (True / False)",
+    "answer": "False"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "The frog has webbed feet that help it swim. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What is the young stage of the frog mentioned in the poem?",
+    "answer": "Tadpole"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What animal must the frog beware of?",
+    "answer": "Snake"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "What kind of feet help the frog swim with ease?",
+    "answer": "Webbed"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "Underline the nouns: &nbsp; <em>The frog sat near the pond.</em>",
+    "answer": "frog, pond"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 29",
+    "marks": 1,
+    "question": "Fill in the blank with a pronoun: &nbsp; The frogs sat together. ________ croaked loudly.",
+    "answer": "They"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 30",
+    "marks": 1,
+    "question": "Circle the action word (verb): &nbsp; <em>The frog jumped into the pond.</em>",
+    "answer": "jumped"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "Identify the adjective: &nbsp; <em>The tiny insect flew away.</em>",
+    "answer": "tiny"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 33",
+    "marks": 1,
+    "question": "Punctuate correctly: &nbsp; <em>what a big frog</em>",
+    "answer": "What a big frog!"
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "Where does the little frog live? Describe its home.",
+    "answer": "The little frog lives in a pond and on land, hopping on lily pads and in muddy drains."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "How do the frog's colours and webbed feet help it survive?",
+    "answer": "Its colours help it hide among plants and trees, and its webbed feet help it swim easily in water."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "How does a frog catch its food?",
+    "answer": "A frog flicks out its long sticky tongue quickly to catch insects."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "What does the frog do during the rainy season?",
+    "answer": "During the rainy season, the frog hops happily around ponds and croaks its songs loudly."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 55",
+    "marks": 2,
+    "question": "What can we learn by observing animals in their natural surroundings?",
+    "answer": "We learn how animals adapt to their habitats and why we should protect nature and water bodies."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 16",
+    "marks": 1,
+    "question": "Have you ever seen a frog? What colour was it?",
+    "answer": "Yes, I have seen a green or brown frog near a pond during the rainy season."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 16",
+    "marks": 1,
+    "question": "Where do frogs usually live?",
+    "answer": "Frogs live both on land and in water, such as ponds and lakes."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 16",
+    "marks": 1,
+    "question": "What sound does a frog make, and when do you hear it most?",
+    "answer": "A frog makes a 'croak' sound, especially during the rainy season."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 55",
+    "marks": 1,
+    "question": "Why are frogs important in nature?",
+    "answer": "Frogs eat harmful insects and help maintain balance in nature."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 13",
+    "marks": 1,
+    "question": "What did you learn from the poem 'The Frog'?",
+    "answer": "We learned about a frog's life cycle, its habits, and how to respect all living creatures."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 19",
+    "marks": 1,
+    "question": "Name two other animals that live near water.",
+    "answer": "Fish, duck, tortoise, or crab."
+  },
+  {
+    "lesson": "Chapter 5: The Frog",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 19",
+    "marks": 1,
+    "question": "Why should we keep ponds and lakes clean?",
+    "answer": "Because ponds and lakes are homes for frogs, fish, and other water animals."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What do Ooranis in Tamil Nadu store?<br>a) Milk &nbsp;&nbsp; b) Rainwater &nbsp;&nbsp; c) Food grains &nbsp;&nbsp; d) Oil",
+    "answer": "b) Rainwater"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What are Panam Keni in Kerala?<br>a) Underground tanks &nbsp;&nbsp; b) Special wells &nbsp;&nbsp; c) Overhead tanks &nbsp;&nbsp; d) Large pots",
+    "answer": "b) Special wells"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Where are Tankas commonly found?<br>a) Kerala &nbsp;&nbsp; b) Punjab &nbsp;&nbsp; c) Rajasthan &nbsp;&nbsp; d) Tamil Nadu",
+    "answer": "c) Rajasthan"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "How long can Tankas store enough water?<br>a) One month &nbsp;&nbsp; b) Two to three months &nbsp;&nbsp; c) Six to seven months &nbsp;&nbsp; d) One week",
+    "answer": "c) Six to seven months"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What is used to give the unique Punjab water tanks their final shape?<br>a) Paper &nbsp;&nbsp; b) Clay &nbsp;&nbsp; c) Concrete &nbsp;&nbsp; d) Cloth",
+    "answer": "c) Concrete"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "Water tanks built on the roofs are called ____________ water tanks.",
+    "answer": "overhead"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "The frame of the Punjab water tank is made using ____________ rods.",
+    "answer": "steel"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "We should practise water ____________ to save water for the future.",
+    "answer": "conservation"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "A football lover in Punjab may have a water tank shaped like a ____________.",
+    "answer": "football"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Fill in the missing letters: &nbsp; H A R V E S _ &nbsp;&nbsp;/&nbsp;&nbsp; V I L L A G _",
+    "answer": "HARVEST / VILLAGE"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Unscramble the jumbled words: &nbsp; KNAT = ________ &nbsp;&nbsp;|&nbsp;&nbsp; MRFAER = ________",
+    "answer": "TANK | FARMER"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Write the opposite of 'ancient' and one word for 'a place where water is stored'.",
+    "answer": "opposite of ancient: modern | place where water is stored: tank / reservoir"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Ooranis in Tamil Nadu store rainwater for drinking and farming. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Overhead water tanks are usually built under the ground. (True / False)",
+    "answer": "False"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "Punjab is known for unique water-tank designs in its rural areas. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What are the special wells in Kerala called?",
+    "answer": "Panam Keni"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "In which region of Rajasthan are Tankas commonly found?",
+    "answer": "Thar"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "What shape might a farmer's water tank in Punjab have?",
+    "answer": "Tractor"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 46",
+    "marks": 1,
+    "question": "Identify the nouns in the sentence: &nbsp; <em>The tank provides water to the people.</em>",
+    "answer": "tank, water, people"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 47",
+    "marks": 1,
+    "question": "Fill in the blank with a pronoun: &nbsp; Water is precious. ________ should not be wasted.",
+    "answer": "It"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 48",
+    "marks": 1,
+    "question": "Change into the past tense: &nbsp; <em>The children visit the tank.</em>",
+    "answer": "The children visited the tank."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 49",
+    "marks": 1,
+    "question": "Rearrange the words to make a meaningful sentence: &nbsp; <em>water / we / must / save</em>",
+    "answer": "We must save water."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 50",
+    "marks": 1,
+    "question": "Punctuate correctly: &nbsp; <em>why should we save water</em>",
+    "answer": "Why should we save water?"
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "How do Ooranis in Tamil Nadu and Tankas in Rajasthan help people?",
+    "answer": "Ooranis store rainwater for drinking and farming, while underground Tankas in Rajasthan store water for six to seven months."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "How are the unique overhead water tanks in rural Punjab made?",
+    "answer": "A frame is made using steel rods and then concrete is used to give the tank shapes like a football, tractor, or aeroplane."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "Why should we protect and maintain traditional water sources like tanks?",
+    "answer": "Traditional tanks conserve rainwater, prevent water scarcity, and supply water for farming and daily needs during dry seasons."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "If there were no tanks or stored water in a village, what two problems might people face?",
+    "answer": "People would face a shortage of drinking water in summer and crop failure due to lack of irrigation."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 13",
+    "marks": 2,
+    "question": "What does the lesson 'What a Tank!' teach us about water?",
+    "answer": "It teaches us that water is a precious natural resource essential for all living beings and must be conserved wisely."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 31",
+    "marks": 1,
+    "question": "Why is water important for all living things?",
+    "answer": "All humans, animals, and plants need water to survive, drink, and grow."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 31",
+    "marks": 1,
+    "question": "How can we save water at home every day?",
+    "answer": "By turning off taps when not in use, fixing leaks, and avoiding water wastage."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 31",
+    "marks": 1,
+    "question": "Have you seen a tank or pond near your village or town? Describe it.",
+    "answer": "Student describes a local tank/pond and how villagers or birds use it."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 31",
+    "marks": 1,
+    "question": "Why are tanks useful for farmers?",
+    "answer": "Tanks store rainwater so farmers can irrigate their fields and grow crops."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 13",
+    "marks": 1,
+    "question": "What did you learn from the chapter 'What a Tank!'?",
+    "answer": "I learned about traditional water storage methods across India and the importance of saving water."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 32",
+    "marks": 1,
+    "question": "Name two traditional water-storage structures mentioned in the lesson.",
+    "answer": "Ooranis in Tamil Nadu, Panam Keni in Kerala, or Tankas in Rajasthan."
+  },
+  {
+    "lesson": "Chapter 6: What a Tank!",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 33",
+    "marks": 1,
+    "question": "What shapes of water tanks can you see on rooftops in rural Punjab?",
+    "answer": "Tanks shaped like a football, tractor, rooster, or aeroplane."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What is 'Gilli Danda' primarily played with?<br>a) A leather ball and a bat &nbsp;&nbsp; b) A small pointed wooden piece (gilli) and a longer stick (danda) &nbsp;&nbsp; c) Two rackets &nbsp;&nbsp; d) A football",
+    "answer": "b) A small pointed wooden piece (gilli) and a longer stick (danda)"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "How does a player strike the gilli into the air?<br>a) By throwing it by hand &nbsp;&nbsp; b) By kicking it &nbsp;&nbsp; c) By tapping one of its tapered ends with the danda &nbsp;&nbsp; d) By rolling it",
+    "answer": "c) By tapping one of its tapered ends with the danda"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Which modern sport is Gilli Danda often compared to?<br>a) Football &nbsp;&nbsp; b) Cricket &nbsp;&nbsp; c) Basketball &nbsp;&nbsp; d) Badminton",
+    "answer": "b) Cricket"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What happens if an opposing player catches the gilli while it is in the air?<br>a) The striker gets extra points &nbsp;&nbsp; b) The striker is out &nbsp;&nbsp; c) The game ends &nbsp;&nbsp; d) Nobody scores",
+    "answer": "b) The striker is out"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "The lesson 'Gilli Danda' promotes:<br>a) Active outdoor play &nbsp;&nbsp; b) Screen time &nbsp;&nbsp; c) Isolation &nbsp;&nbsp; d) Laziness",
+    "answer": "a) Active outdoor play"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "Gilli Danda is a ____________ outdoor game played in open fields.",
+    "answer": "traditional"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "The ____________ is a long wooden stick used to hit the gilli.",
+    "answer": "danda"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Playing outdoor games with friends improves our physical ____________.",
+    "answer": "fitness"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Friends play together as a ____________ and have fun.",
+    "answer": "team"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Fill in the missing letters: &nbsp; P L A Y E _ &nbsp;&nbsp;/&nbsp;&nbsp; F R I E N D _",
+    "answer": "PLAYER / FRIENDS"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Unscramble the jumbled words: &nbsp; IGLIL = ________ &nbsp;&nbsp;|&nbsp;&nbsp; NADDA = ________",
+    "answer": "GILLI | DANDA"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Circle the word with the short 'oo' sound: &nbsp; ( spoon / wood ) &nbsp;&nbsp; and &nbsp;&nbsp; ( wool / boot )",
+    "answer": "wood, wool"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Gilli Danda is an indoor video game. (True / False)",
+    "answer": "False"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Gilli Danda helps children improve hand-eye coordination. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Traditional games are a valuable part of our culture. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What is the small wooden piece pointed at both ends called?",
+    "answer": "Gilli"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What is the long stick used to hit the gilli called?",
+    "answer": "Danda"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "Where do children play Gilli Danda?",
+    "answer": "Field / Ground"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Underline the nouns: &nbsp; <em>The player held the danda.</em>",
+    "answer": "player, danda"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Fill in the blank with a pronoun: &nbsp; Meena and Rani played together. ________ were happy.",
+    "answer": "They"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Circle the action word (verb): &nbsp; <em>Friends cheered loudly.</em>",
+    "answer": "cheered"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Identify the adjective: &nbsp; <em>The small gilli flew high.</em>",
+    "answer": "small"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Punctuate correctly: &nbsp; <em>where do children play gilli danda</em>",
+    "answer": "Where do children play Gilli Danda?"
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "Name the two items needed to play Gilli Danda and describe them.",
+    "answer": "A danda (a long wooden stick) and a gilli (a small wooden stick tapered at both ends) are needed."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "What role do the fielders play while the striker hits the gilli?",
+    "answer": "Fielders stand in the open field to catch the flying gilli in the air or stop it after it lands."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "Why is Gilli Danda considered a popular and accessible game in rural areas?",
+    "answer": "It requires only two simple wooden sticks without any expensive equipment and can be played in any open ground."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "Mention one similarity and one difference between Gilli Danda and Cricket.",
+    "answer": "Similarity: Both involve hitting an object with a stick/bat in an open field. Difference: Cricket uses a bat and ball, while Gilli Danda uses two wooden sticks."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "Why is it important to follow rules and play fairly in outdoor games?",
+    "answer": "Following rules keeps all players safe, makes the game fair, and teaches teamwork and sportsmanship."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 6",
+    "marks": 1,
+    "question": "Have you ever played Gilli Danda or another traditional game? Name it.",
+    "answer": "Yes, I have played Gilli Danda, Lagori, Kho-Kho, and Kabaddi."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "Why do children enjoy playing Gilli Danda?",
+    "answer": "Because it is exciting, fun to play with friends, and does not need costly equipment."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 6",
+    "marks": 1,
+    "question": "What skills do outdoor games develop in children?",
+    "answer": "Outdoor games develop physical fitness, hand-eye coordination, teamwork, and focus."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 13",
+    "marks": 1,
+    "question": "Why are traditional games important for us to preserve?",
+    "answer": "Traditional games are part of our cultural heritage and keep children active and healthy."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 14",
+    "marks": 1,
+    "question": "What did you learn from the lesson 'Gilli Danda'?",
+    "answer": "We learned that playing outdoor games is better for health than spending too much time on screens."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "What is your favourite outdoor game and why do you like it?",
+    "answer": "Student names their favourite outdoor game and gives one reason."
+  },
+  {
+    "lesson": "Chapter 7: Gilli Danda",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 19",
+    "marks": 1,
+    "question": "How should you behave if your friend loses a game?",
+    "answer": "I should encourage my friend politely and show good sportsmanship."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "Why did the hardworking farmer buy the well?<br>a) To catch fish &nbsp;&nbsp; b) To get water for his fields &nbsp;&nbsp; c) To build a house &nbsp;&nbsp; d) To sell it",
+    "answer": "b) To get water for his fields"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "What did the cunning neighbour refuse to let the farmer take?<br>a) Grain &nbsp;&nbsp; b) Water &nbsp;&nbsp; c) Money &nbsp;&nbsp; d) Seeds",
+    "answer": "b) Water"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "Where did the village Panchayat gather to settle the dispute?<br>a) Market &nbsp;&nbsp; b) Under the banyan tree &nbsp;&nbsp; c) School &nbsp;&nbsp; d) Riverbank",
+    "answer": "b) Under the banyan tree"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "What did the village chief say the neighbour must do with his water?<br>a) Keep it forever &nbsp;&nbsp; b) Remove it or use it all immediately &nbsp;&nbsp; c) Sell it again &nbsp;&nbsp; d) Lock the well",
+    "answer": "b) Remove it or use it all immediately"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 22",
+    "marks": 1,
+    "question": "What did the neighbour have to do after the Panchayat's judgement?<br>a) Pay a fine and apologise &nbsp;&nbsp; b) Leave the village &nbsp;&nbsp; c) Dig a new well &nbsp;&nbsp; d) Sell his field",
+    "answer": "a) Pay a fine and apologise"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "The neighbour was a ____________ man who planned to cheat the farmer.",
+    "answer": "cunning"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "The neighbour was ____________ when people tried to reason with him.",
+    "answer": "adamant"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "The villagers praised the ____________ of the Panchayat.",
+    "answer": "wisdom"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Fill in the blank with a suitable preposition: &nbsp; The villagers gathered ____________ the banyan tree. (to / under)",
+    "answer": "under"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Fill in the missing letters: &nbsp; P _ N C H _ Y A T &nbsp;&nbsp;/&nbsp;&nbsp; W _ S D _ M",
+    "answer": "PANCHAYAT / WISDOM"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Unscramble the jumbled words: &nbsp; RMEFAR = ________ &nbsp;&nbsp;|&nbsp;&nbsp; LLEW = ________",
+    "answer": "FARMER | WELL"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Form new words by adding '-less': &nbsp; care + less = ________ &nbsp;&nbsp;|&nbsp;&nbsp; fear + less = ________",
+    "answer": "careless | fearless"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "The neighbour wanted to help the farmer honestly. (True / False)",
+    "answer": "False"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "The Panchayat listened to both sides before giving its judgement. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "The farmer was relieved after the Panchayat's judgement. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What did the farmer buy from his neighbour?",
+    "answer": "Well"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Whom did the worried farmer approach for help?",
+    "answer": "Village chief"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Under which tree did the Panchayat meet?",
+    "answer": "Banyan tree"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Underline the nouns: &nbsp; <em>The farmer bought a well.</em>",
+    "answer": "farmer, well"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Fill in the blank with a pronoun: &nbsp; The Panchayat gave ________ judgement. (its / their)",
+    "answer": "its"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Change into past tense: &nbsp; <em>The farmer buys a well.</em>",
+    "answer": "The farmer bought a well."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Identify the adjective: &nbsp; <em>The worried farmer went to the chief.</em>",
+    "answer": "worried"
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Punctuate correctly: &nbsp; <em>the farmer went to the village chief</em>",
+    "answer": "The farmer went to the village chief."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "What excuse did the cunning neighbour give when he stopped the farmer from taking water?",
+    "answer": "The neighbour claimed that he had sold only the well and not the water inside it."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "How did the village chief and Panchayat solve the dispute between the two men?",
+    "answer": "The Panchayat ruled that since the neighbour owned only the water, he must remove or use all of it from the farmer's well immediately."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "What lesson did the cunning neighbour learn at the end of the story?",
+    "answer": "He learned that cheating and dishonesty never succeed, so he paid a fine and apologised to the farmer."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "Why was the Panchayat's decision fair to the farmer?",
+    "answer": "It used the neighbour's own words against him to expose his trickery and allowed the farmer to use the water he needed."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 42",
+    "marks": 2,
+    "question": "What qualities make a good village leader?",
+    "answer": "A good leader should be wise, fair, honest, patient, and listen to both sides before judging."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "Was the Panchayat's decision fair? Give one reason.",
+    "answer": "Yes, it was fair because the Panchayat listened to both sides and exposed the neighbour's dishonesty."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "What should you do when you have a disagreement with a friend?",
+    "answer": "I should speak calmly, listen to my friend, and find a fair solution."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "What qualities should a good leader have?",
+    "answer": "A good leader should be fair, wise, honest, and a good listener."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "Why is listening to both sides important before making a decision?",
+    "answer": "Listening to both sides helps us know the full truth and avoid unfair decisions."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "What would you say to the neighbour about cheating?",
+    "answer": "Cheating is wrong; we should be honest and fair to everyone."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "How can two classmates share one book fairly during group work?",
+    "answer": "They can place the book in the middle or take turns reading from it."
+  },
+  {
+    "lesson": "Chapter 8: The Decision of the Panchayat",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 6",
+    "marks": 1,
+    "question": "Why is saying sorry important when we make a mistake?",
+    "answer": "Saying sorry shows honesty, respect, and willingness to correct our mistake."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "Who wrote the poem 'Vocation'?<br>a) Rabindranath Tagore &nbsp;&nbsp; b) Ruskin Bond &nbsp;&nbsp; c) R. K. Narayan &nbsp;&nbsp; d) Sarojini Naidu",
+    "answer": "a) Rabindranath Tagore"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "What is the hawker selling as he walks down the lane?<br>a) Sweets and fruits &nbsp;&nbsp; b) Bangles, crystal bangles &nbsp;&nbsp; c) Toys and balloons &nbsp;&nbsp; d) Books and pens",
+    "answer": "b) Bangles, crystal bangles"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "What time does the child return home from school in the afternoon?<br>a) Ten in the morning &nbsp;&nbsp; b) Twelve noon &nbsp;&nbsp; c) Four in the afternoon &nbsp;&nbsp; d) Eight at night",
+    "answer": "c) Four in the afternoon"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "What does the street lamp look like to the child at night?<br>a) A bright star &nbsp;&nbsp; b) A giant with one red eye in its head &nbsp;&nbsp; c) A glowing torch &nbsp;&nbsp; d) A tall tree",
+    "answer": "b) A giant with one red eye in its head"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "The poem 'Vocation' teaches us to:<br>a) Respect all occupations &nbsp;&nbsp; b) Ignore workers &nbsp;&nbsp; c) Avoid hard work &nbsp;&nbsp; d) Stay indoors",
+    "answer": "a) Respect all occupations"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "A ____________ sells goods and bangles on the street.",
+    "answer": "hawker"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "A ____________ digs the soil and takes care of plants in the garden.",
+    "answer": "gardener"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "The ____________ walks up and down the dark lane at night with a lantern.",
+    "answer": "watchman"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Every occupation deserves dignity and ____________.",
+    "answer": "respect"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Fill in the missing letters: &nbsp; H A W K E _ &nbsp;&nbsp;/&nbsp;&nbsp; G A R D E N E _",
+    "answer": "HAWKER / GARDENER"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Unscramble the jumbled words: &nbsp; RETSTE = ________ &nbsp;&nbsp;|&nbsp;&nbsp; KBASET = ________",
+    "answer": "STREET | BASKET"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Form abstract nouns from the words in brackets: &nbsp; (a) free → ________ &nbsp;&nbsp;|&nbsp;&nbsp; (b) dark → ________",
+    "answer": "freedom | darkness"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "The poem 'Vocation' is narrated by a school-going child. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "The child dislikes the hawker, gardener, and watchman. (True / False)",
+    "answer": "False"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 45",
+    "marks": 1,
+    "question": "Every occupation contributes to society and is important. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "Who digs the ground with a spade in the poem?",
+    "answer": "Gardener"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "Who guards the lane at night swinging a lantern?",
+    "answer": "Watchman"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 44",
+    "marks": 1,
+    "question": "What is another word for occupation or calling?",
+    "answer": "Vocation"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 46",
+    "marks": 1,
+    "question": "Identify the nouns: &nbsp; <em>The hawker carried a basket.</em>",
+    "answer": "hawker, basket"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 47",
+    "marks": 1,
+    "question": "Fill in the blank with a pronoun: &nbsp; We should respect workers. ________ help society.",
+    "answer": "They"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 48",
+    "marks": 1,
+    "question": "Identify the verb: &nbsp; <em>The gardener watered the plants.</em>",
+    "answer": "watered"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 49",
+    "marks": 1,
+    "question": "Identify the adjective: &nbsp; <em>The alert watchman guarded the street.</em>",
+    "answer": "alert"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 50",
+    "marks": 1,
+    "question": "Punctuate correctly: &nbsp; <em>why was the child curious</em>",
+    "answer": "Why was the child curious?"
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 44",
+    "marks": 2,
+    "question": "Why does the child in the poem wish to become a hawker?",
+    "answer": "The child wishes to be a hawker because the hawker has no hurry, no fixed road to take, and no fixed time to come home."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 44",
+    "marks": 2,
+    "question": "What attracts the child towards the gardener's work?",
+    "answer": "The child likes that the gardener can dig the soil freely, soil his clothes with dust, and stay in the sun without anyone scolding him."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 44",
+    "marks": 2,
+    "question": "What work does the watchman do at night according to the poem?",
+    "answer": "The watchman walks up and down the dark lane swinging his lantern and chasing shadows all night without going to bed."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 45",
+    "marks": 2,
+    "question": "Does the child understand the hard work behind each occupation? Explain briefly.",
+    "answer": "No, the child only sees their outer freedom and does not realize that hawkers, gardeners, and watchmen do tough physical labour."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 13",
+    "marks": 2,
+    "question": "Why should we respect all workers in our community?",
+    "answer": "Every worker contributes useful services to society, and all honest work has dignity and value."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 51",
+    "marks": 1,
+    "question": "Which occupation in the poem 'Vocation' did you like most? Why?",
+    "answer": "Student names hawker, gardener, or watchman and gives one reason."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 51",
+    "marks": 1,
+    "question": "Why should we respect all workers?",
+    "answer": "Because every worker works hard and helps our community function smoothly."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 51",
+    "marks": 1,
+    "question": "What would you like to become when you grow up?",
+    "answer": "Student shares their dream profession (e.g., teacher, doctor, engineer, farmer) and why."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 51",
+    "marks": 1,
+    "question": "How does a gardener help our school and neighbourhood?",
+    "answer": "A gardener takes care of trees, plants, and flowers, keeping surroundings green and clean."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 51",
+    "marks": 1,
+    "question": "What did you learn from the poem 'Vocation'?",
+    "answer": "We learned about the dignity of labour and to respect every kind of occupation."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 52",
+    "marks": 1,
+    "question": "Name three occupations you see in your neighbourhood.",
+    "answer": "Teacher, shopkeeper, farmer, tailor, bus driver, or watchman."
+  },
+  {
+    "lesson": "Chapter 9: Vocation",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 53",
+    "marks": 1,
+    "question": "What is the hawker carrying and calling out in the poem?",
+    "answer": "The hawker is carrying crystal bangles and calling out 'Bangles, crystal bangles!'"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Which town in Uttar Pradesh is famous for glass bangles?<br>a) Varanasi &nbsp;&nbsp; b) Firozabad &nbsp;&nbsp; c) Lucknow &nbsp;&nbsp; d) Agra",
+    "answer": "b) Firozabad"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What is the first step in making glass bangles in Ravi's workshop?<br>a) Painting the bangles &nbsp;&nbsp; b) Heating glass in a hot furnace &nbsp;&nbsp; c) Packing in boxes &nbsp;&nbsp; d) Selling in the market",
+    "answer": "b) Heating glass in a hot furnace"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "During which festival did the demand for glass bangles increase greatly?<br>a) Holi &nbsp;&nbsp; b) Eid &nbsp;&nbsp; c) Diwali &nbsp;&nbsp; d) Pongal",
+    "answer": "c) Diwali"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What new patterns did Ananya introduce to the traditional bangles?<br>a) Animal figures &nbsp;&nbsp; b) Geometric shapes and delicate floral patterns &nbsp;&nbsp; c) Numbers and letters &nbsp;&nbsp; d) Plastic beads",
+    "answer": "b) Geometric shapes and delicate floral patterns"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Choose the correct answer",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "What happened after the new bangle collection became successful?<br>a) The workshop closed &nbsp;&nbsp; b) Demand decreased &nbsp;&nbsp; c) More work was created for local artisans &nbsp;&nbsp; d) Ravi stopped working",
+    "answer": "c) More work was created for local artisans"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Ravi was a skilled glass ____________ in Firozabad.",
+    "answer": "artisan"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 42",
+    "marks": 1,
+    "question": "Ravi and his team heated glass in a hot ____________.",
+    "answer": "furnace"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "Ananya wanted to add modern ideas to ____________ designs.",
+    "answer": "traditional"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Fill in the blanks",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "More jobs were generated in packing and ____________ across the town.",
+    "answer": "transportation"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 41",
+    "marks": 1,
+    "question": "Fill in the missing letters: &nbsp; F U R N A C _ &nbsp;&nbsp;/&nbsp;&nbsp; A R T I S A _",
+    "answer": "FURNACE / ARTISAN"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Unscramble the jumbled words: &nbsp; EGABNL = ________ &nbsp;&nbsp;|&nbsp;&nbsp; GESIDN = ________",
+    "answer": "BANGLE | DESIGN"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Vocabulary (Spelling & Word Work)",
+    "lo": "LO 43",
+    "marks": 1,
+    "question": "Write the meaning of: &nbsp; (a) Artisan &nbsp;&nbsp;|&nbsp;&nbsp; (b) Clinking",
+    "answer": "(a) Artisan: a skilled craftsperson | (b) Clinking: a light ringing sound of glass"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Ravi made bangles without heating the glass. (True / False)",
+    "answer": "False"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Ananya combined traditional and modern designs. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Write True or False",
+    "lo": "LO 28",
+    "marks": 1,
+    "question": "The success of the new bangles benefited the whole community. (True / False)",
+    "answer": "True"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Which town is famous for glass bangles in the story?",
+    "answer": "Firozabad"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "Who was Ravi's daughter?",
+    "answer": "Ananya"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Answer in one word",
+    "lo": "LO 23",
+    "marks": 1,
+    "question": "What is used to heat glass strongly in the workshop?",
+    "answer": "Furnace"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 48",
+    "marks": 1,
+    "question": "Fill in the blank with the Past Perfect Tense: &nbsp; Ananya ____________ (complete) her schooling before she joined the workshop.",
+    "answer": "had completed"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 48",
+    "marks": 1,
+    "question": "Fill in the blank with the Past Perfect Tense: &nbsp; The artisans ____________ (finish) the festival orders before Diwali arrived.",
+    "answer": "had finished"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 46",
+    "marks": 1,
+    "question": "Identify the nouns: &nbsp; <em>The artisans worked in the workshop.</em>",
+    "answer": "artisans, workshop"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 49",
+    "marks": 1,
+    "question": "Identify the adjectives: &nbsp; <em>Ananya created delicate floral patterns.</em>",
+    "answer": "delicate, floral"
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Grammar in Context",
+    "lo": "LO 50",
+    "marks": 1,
+    "question": "Punctuate and rewrite correctly: &nbsp; <em>ravi and ananya made a special collection for diwali</em>",
+    "answer": "Ravi and Ananya made a special collection for Diwali."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "Who was Ananya, and how did she help her father in his business?",
+    "answer": "Ananya was Ravi's daughter. She helped him by combining modern geometric shapes and delicate floral patterns with traditional glass bangles."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "How did the success of Ravi and Ananya's new bangle collection help their local community?",
+    "answer": "The increased demand created more work for local artisans and generated new jobs in packing and transportation."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "What sound filled the air inside Ravi's workshop as the artisans worked?",
+    "answer": "The gentle clinking sound of glass pieces touching each other and the soft conversation of the artisans filled the workshop."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 28",
+    "marks": 2,
+    "question": "Why is it important to balance old traditions with new modern ideas?",
+    "answer": "Balancing tradition with modern ideas keeps cultural crafts alive and attractive to new customers while supporting local artisans."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Written",
+    "type": "Answer in one or two sentences",
+    "lo": "LO 23",
+    "marks": 2,
+    "question": "Write the steps of making glass bangles in the correct order.",
+    "answer": "Glass was heated in a furnace → Glass was shaped → Colours and designs were added → Bangles were cooled."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "Have you ever seen glass bangles or any handmade craft being made? Describe it.",
+    "answer": "Student describes seeing bangles or a local craft (pottery, weaving, woodwork) being made."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "Which colour of bangles do you like most and why?",
+    "answer": "Student names a favourite colour (e.g., red, green, blue, gold) and gives a reason."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "Why are colourful bangles popular during festivals like Diwali?",
+    "answer": "Because they are bright, festive, and add beauty to traditional clothes."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "What traditional craft is famous in your district or Karnataka?",
+    "answer": "Ilkal sarees, Guledgudda khana, Channapatna wooden toys, or Bidriware."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 7",
+    "marks": 1,
+    "question": "What did you learn from Ravi and Ananya in the story 'Glass Bangles'?",
+    "answer": "We learned to respect traditional artisans, work with dedication, and welcome creative new ideas."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 9",
+    "marks": 1,
+    "question": "How can we support local artisans and craftspeople?",
+    "answer": "By buying handmade products and appreciating their skill and hard work."
+  },
+  {
+    "lesson": "Chapter 10: Glass Bangles",
+    "category": "Oral",
+    "type": "Oral Assessment",
+    "lo": "LO 17",
+    "marks": 1,
+    "question": "Speak two lines as Ananya showing your new bangle design to your father.",
+    "answer": "Papa, look at these new floral and geometric patterns. Let us make a special collection for Diwali!"
+  }
+];
+
+    const lessonSelect = document.getElementById("lessonSelect");
+    const poolStatus = document.getElementById("poolStatus");
+
+    function initLessons() {
+      const lessons = [...new Set(lbaQuestionBank.map((q) => q.lesson))];
+      lessonSelect.innerHTML = "";
+      lessons.forEach((les) => {
+        const opt = document.createElement("option");
+        opt.value = les;
+        opt.textContent = les;
+        lessonSelect.appendChild(opt);
+      });
+      const allOpt = document.createElement("option");
+      allOpt.value = "ALL";
+      allOpt.textContent = "All Chapters (1–10 Combined Revision)";
+      lessonSelect.appendChild(allOpt);
+      updatePoolStatus();
+    }
+
+    function updatePoolStatus() {
+      const selected = lessonSelect.value;
+      const items = selected === "ALL"
+        ? lbaQuestionBank
+        : lbaQuestionBank.filter((q) => q.lesson === selected);
+      const wCount = items.filter((q) => q.category === "Written").length;
+      const oCount = items.filter((q) => q.category === "Oral").length;
+      poolStatus.value = `${wCount} Written + ${oCount} Oral questions available`;
+    }
+
+    lessonSelect.addEventListener("change", updatePoolStatus);
+
+    function highlightRadio() {
+      document.querySelectorAll(".radio-pill").forEach((pill) => {
+        const radio = pill.querySelector("input[type='radio']");
+        pill.classList.toggle("selected", radio.checked);
+      });
+    }
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function toRoman(num) {
+      const romans = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+      return romans[num - 1] || num;
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return "____ / ____ / 2026";
+      const [y, m, d] = dateStr.split("-");
+      return `${d}-${m}-${y}`;
+    }
+
+    function pickBalancedOneMarkWritten(pool, count) {
+      // Group by type so we pick a rich variety across comprehension, vocabulary & grammar
+      const types = [...new Set(pool.map((q) => q.type))];
+      const shuffledTypes = shuffle(types);
+      const picked = [];
+      const usedSet = new Set();
+
+      // First pass: pick up to 2 from each question type
+      for (const t of shuffledTypes) {
+        const candidates = shuffle(pool.filter((q) => q.type === t && !usedSet.has(q)));
+        for (const c of candidates.slice(0, 2)) {
+          if (picked.length < count) {
+            picked.push(c);
+            usedSet.add(c);
+          }
+        }
+      }
+
+      // Fill remaining slots randomly if needed
+      if (picked.length < count) {
+        const remaining = shuffle(pool.filter((q) => !usedSet.has(q)));
+        for (const r of remaining) {
+          if (picked.length < count) {
+            picked.push(r);
+            usedSet.add(r);
+          }
+        }
+      }
+      return picked;
+    }
+
+    function generatePaper() {
+      const schoolName = document.getElementById("schoolName").value.trim() || "School Name";
+      const subjectName = document.getElementById("subjectName").value.trim() || "English (Santoor)";
+      const className = document.getElementById("className").value.trim() || "5th Standard";
+      const academicYear = document.getElementById("academicYear").value.trim() || "2026-27";
+      const teacherName = document.getElementById("teacherName").value.trim();
+      const examDate = formatDate(document.getElementById("examDate").value);
+      const includeLines = document.getElementById("includeLines").checked;
+      const includeKey = document.getElementById("includeKey").checked;
+      const showLO = document.getElementById("showLO").checked;
+      const pattern = document.querySelector("input[name='lbaPattern']:checked").value;
+
+      const selectedLesson = lessonSelect.value;
+      const lessonLabel = selectedLesson === "ALL"
+        ? "All Chapters (1 to 10 – Revision)"
+        : selectedLesson;
+
+      const pool = selectedLesson === "ALL"
+        ? lbaQuestionBank
+        : lbaQuestionBank.filter((q) => q.lesson === selectedLesson);
+
+      const writtenOneMarkPool = pool.filter((q) => q.category === "Written" && q.marks === 1);
+      const writtenTwoMarkPool = pool.filter((q) => q.category === "Written" && q.marks === 2);
+      const oralPool = pool.filter((q) => q.category === "Oral");
+
+      let selectedWritten = [];
+      if (pattern === "10q_5q") {
+        selectedWritten = pickBalancedOneMarkWritten(writtenOneMarkPool, 10);
+      } else {
+        const part1 = pickBalancedOneMarkWritten(writtenOneMarkPool, 6);
+        const part2 = shuffle(writtenTwoMarkPool).slice(0, 2);
+        selectedWritten = [...part1, ...part2];
+      }
+
+      const selectedOral = shuffle(oralPool).slice(0, 5);
+
+      const writtenMarks = selectedWritten.reduce((s, q) => s + q.marks, 0);
+      const oralMarks = selectedOral.reduce((s, q) => s + q.marks, 0);
+
+      // Group Written Questions in a logical exam order
+      const preferredOrder = [
+        "Choose the correct answer",
+        "Fill in the blanks",
+        "Vocabulary (Spelling & Word Work)",
+        "Write True or False",
+        "Answer in one word",
+        "Grammar in Context",
+        "Answer in one or two sentences"
+      ];
+
+      const groupedWritten = {};
+      preferredOrder.forEach((type) => {
+        const items = selectedWritten.filter((q) => q.type === type);
+        if (items.length > 0) groupedWritten[type] = items;
+      });
+      selectedWritten.forEach((q) => {
+        if (!groupedWritten[q.type]) groupedWritten[q.type] = [];
+        if (!groupedWritten[q.type].includes(q)) groupedWritten[q.type].push(q);
+      });
+
+      let writtenHTML = "";
+      let sectionIndex = 1;
+      let qNumber = 1;
+      const answerKeyList = [];
+
+      for (const [type, questions] of Object.entries(groupedWritten)) {
+        const secMarks = questions.reduce((sum, item) => sum + item.marks, 0);
+        writtenHTML += `
+          <div class="section-title">
+            <span>${toRoman(sectionIndex)}. ${type}</span>
+            <span>[${questions.length} &times; ${questions[0].marks} = ${secMarks} Marks]</span>
+          </div>
+        `;
+
+        questions.forEach((q) => {
+          const lineCount = q.marks >= 2 ? 2 : 1;
+          const loMarkup = showLO ? `<span class="lo-tag">[${q.lo}]</span>` : "";
+          const linesMarkup = includeLines
+            ? `<div class="answer-lines">${'<div class="answer-line"></div>'.repeat(lineCount)}</div>`
+            : "";
+
+          writtenHTML += `
+            <div class="q-item">
+              <div class="q-row">
+                <div><strong>${qNumber}.</strong> ${q.question} ${loMarkup}</div>
+                <div class="q-marks">(${q.marks})</div>
+              </div>
+              ${linesMarkup}
+            </div>
+          `;
+          answerKeyList.push(`<strong>Q${qNumber}:</strong> ${q.answer}`);
+          qNumber++;
+        });
+
+        sectionIndex++;
+      }
+
+      let oralHTML = "";
+      selectedOral.forEach((q, idx) => {
+        const loMarkup = showLO ? `<span class="lo-tag">[${q.lo}]</span>` : "";
+        oralHTML += `
+          <div class="q-item">
+            <div class="q-row">
+              <div><strong>${idx + 1}.</strong> ${q.question} ${loMarkup}</div>
+              <div class="q-marks">(${q.marks})</div>
+            </div>
+          </div>
+        `;
+        answerKeyList.push(`<strong>Oral ${idx + 1}:</strong> ${q.answer}`);
+      });
+
+      const answerKeyHTML = includeKey
+        ? `
+          <div class="answer-key-box">
+            <h3>Teacher's Answer Key (DSERT LBA 2026&ndash;27)</h3>
+            <div>${answerKeyList.join(" &nbsp;|&nbsp; ")}</div>
+          </div>
+        `
+        : "";
+
+      const paperDiv = document.getElementById("paperOutput");
+      paperDiv.innerHTML = `
+        <div class="paper-top">
+          <h2>${schoolName}</h2>
+          <p>Lesson Based Assessment (LBA) &mdash; Academic Year ${academicYear}</p>
+        </div>
+
+        <table class="meta-table">
+          <tr>
+            <td><strong>Class:</strong> ${className}</td>
+            <td><strong>Subject:</strong> ${subjectName}</td>
+            <td><strong>Max. Marks:</strong> ${writtenMarks + oralMarks} (${writtenMarks}W + ${oralMarks}O)</td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>Lesson / Chapter:</strong> ${lessonLabel}</td>
+            <td><strong>Date:</strong> ${examDate}</td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>Student Name:</strong> ___________________________________</td>
+            <td><strong>Roll No. / SATS ID:</strong> ______________</td>
+          </tr>
+        </table>
+
+        <div class="part-banner">
+          <span>PART &ndash; A : WRITTEN ASSESSMENT (${selectedWritten.length} Questions)</span>
+          <span>Marks: ${writtenMarks} / 10</span>
+        </div>
+        ${writtenHTML}
+
+        <div class="part-banner">
+          <span>PART &ndash; B : ORAL ASSESSMENT (${selectedOral.length} Questions &ndash; Teacher Evaluation)</span>
+          <span>Marks: ${oralMarks} / 5</span>
+        </div>
+        ${oralHTML}
+
+        <div style="margin-top: 18px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; border-top: 1px solid #000; padding-top: 8px;">
+          <span>Written: ____ / ${writtenMarks} &nbsp;&nbsp;|&nbsp;&nbsp; Oral: ____ / ${oralMarks} &nbsp;&nbsp;|&nbsp;&nbsp; Total: ____ / ${writtenMarks + oralMarks}</span>
+          <span>Teacher Signature: ${teacherName ? teacherName : "___________________"}</span>
+        </div>
+
+        ${answerKeyHTML}
+      `;
+
+      paperDiv.style.display = "block";
+      paperDiv.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetForm() {
+      document.getElementById("paperOutput").style.display = "none";
+      document.getElementById("examDate").value = "";
+      lessonSelect.selectedIndex = 0;
+      updatePoolStatus();
+    }
+
+    initLessons();
+  </script>
+</body>
+</html>
